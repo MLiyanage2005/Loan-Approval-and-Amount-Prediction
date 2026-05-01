@@ -1,0 +1,129 @@
+Table 1:
+5DATA002W.2        	 Machine Learning & Data Mining | 5DATA002W.2        	 Machine Learning & Data Mining
+Module leader | Mahmoud Aldraimli
+Component | Coursework
+Weighting: | 60%
+Qualifying mark | 30%
+Description | Students are expected to critically engage in effectively applying and evaluating data mining and machine learning techniques for two specific problem domains Classification and Regression and reflect on the knowledge of how different data mining and machine learning algorithms perform for each problem. Students are expected to methodologically analyse the output of the data mining tasks and machine learning algorithms by drawing technically appropriate and sound decisions and conclusions resulting from the application of data mining and machine learning algorithms to the given problem.
+Learning Outcomes Covered in this Assignment: | This assignment contributes towards the following Learning Outcomes (LOs):  LO1 Suitably prepare a realistic data set for data mining / machine learning and discuss issues affecting the scalability and usefulness of learning models from that set. LO3 Evaluate, validate and optimise learned models LO4 Effectively communicate models and output analysis in a variety of forms to specialist and non-specialist audiences.
+Handed Out: | 20th January 2025
+Due Date | 1- Coursework Code Reuse: Three in-class sessions during own timetabled seminar WK3, WK5 and WK9. The Prompt-code blocks pair matching formative submissions for each session are during own timetabled seminars. 2- Coursework Code Peer Review: Three in-class Interim Python Notebook Code Peer-Review sessions during own timetabled seminar WK4, WK8 and WK10. The Peer Review forms formative submissions for each session are during own timetabled seminar. 3- Analysis Report: This is a single summative submission 9th April 2025 – 1:00 PM 4- Final Implementation Python Notebooks: This is a summative submission of THREE Python Different Notebooks 9th April 2025 – 1:00PM a) Final Python Notebook 1: Data Understanding and Preprocessing b) Final Python Notebook 2: Classification Modelling & Hyperparameters Tuning c) Final Python Notebook 3: Regression DT and Ensemble Learners
+Expected deliverables | Submit the following on the Blackboard:  1- Analysis Report Template in (word format). 2- Final Code Implementation Python Notebooks (ipynb format): which consist of        a) Final Python Notebook 1: Data Understanding and Preprocessing        b) Final Python Notebook 2: Classification Modelling & Hyperparameters Tuning       c) Final Python Notebook 3: Regression DT and Ensemble Learners
+Method of Submission: | Electronic submission on Blackboard via provided links close to the submission time.
+Type of Feedback and Due Date: | Detailed Blackboard rubric feedback will be provided on the Blackboard for summative components. Automated solutions and feedback will be provided on the Blackboard for formative components
+
+==================================================
+
+Table 2:
+Attribute | Description
+ID | Unique identification for each consumer client
+Sex | The applicant’s sex Male (M) or Female (F)
+Age | A client’s age in years
+Education Qualifications | Highest level of formal certifications a client has completed.
+Income | A client’s total annual gross earnings
+Home Ownership | The status of the client’s residential property
+Employment Length | A client’s years of employment
+Loan Intent | The purpose of borrowing
+Loan Amount | The value of requested borrowing by the client in GBP
+Loan Interest Rate | The percentage cost of borrowing money
+Loan-to-Income Ratio (LTI) | LTI ratio is a loan lending metric that divides the loan amount by the borrower's gross annual earnings.
+Payment Default on File | A default is recorded on your credit report indicating missed payments
+Credit History Length | The average age of all your debit and credit accounts.
+Loan Approval Status | Indicator of the client’s application acceptance or rejection for the requested loan.
+Maximum Loan Amount | The largest sum of money a lender is willing to provide to an approved borrower in GBP.
+Credit Application Acceptance | A lender has agreed to offer you a loan (Yes: 0 and No:1)
+
+==================================================
+
+Table 3:
+Variable Name | Retain or Drop | Brief justification for retention or dropping
+ID |  | 
+Sex |  | 
+Age |  | 
+Education Qualifications |  | 
+Income |  | 
+Home Ownership |  | 
+Employment Length |  | 
+Loan Intent |  | 
+Loan Amount |  | 
+Loan Interest Rate |  | 
+Loan-to-Income Ratio (LTI) |  | 
+Payment Default on File |  | 
+Credit History Length |  | 
+Loan Approval Status |  | 
+Maximum Loan Amount |  | 
+Credit Application Acceptance |  | 
+
+==================================================
+
+Table 4:
+Variable Name | Issue found | Proposed Fix | Justification for suggested fix
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+ |  |  | 
+⋮ | ⋮ | ⋮ | ⋮
+
+==================================================
+
+Table 5:
+Algorithm Name | Algorithm Type | Learnable Parameters | Some Strategic Hyperparameters
+NB |  |  | 
+LR |  |  | 
+KNN (K=?) |  |  | 
+
+==================================================
+
+Table 6:
+Metrics | USE or DO NOT USE | Justification for choosing “USE” or “DO NOT USE”   in relation to the success criteria | Model Name | Test Score
+Accuracy |  |  | NB | 
+Accuracy |  |  | LR | 
+Accuracy |  |  | KNN (K=?) | 
+Recall |  |  | NB | 
+Recall |  |  | LR | 
+Recall |  |  | KNN (K=?) | 
+Precision |  |  | NB | 
+Precision |  |  | LR | 
+Precision |  |  | KNN (K=?) | 
+F-Score |  |  | NB | 
+F-Score |  |  | LR | 
+F-Score |  |  | KNN (K=?) | 
+AUC-ROC |  |  | NB | 
+AUC-ROC |  |  | LR | 
+AUC-ROC |  |  | KNN (K=?) | 
+
+==================================================
+
+Table 7:
+Metrics | USE or DO NOT USE | Justification in relation to the success criteria | Model Name | Test Score
+MSE |  |  | DT1 (Fully Grown) | 
+MSE |  |  | DT2 (Pruned) | 
+MAE |  |  | DT1 (Fully Grown) | 
+MAE |  |  | DT2 (Pruned) | 
+R-Square |  |  | DT1 (Fully Grown) | 
+R-Square |  |  | DT2 (Pruned) | 
+
+==================================================
+
+Table 8:
+Variable Name | Value
+ID | 60256
+Sex | Female
+Age | 56 Years old
+Education Qualifications | Unknown
+Income | 57,000
+Home Ownership | Rent
+Employment Length | 15
+Loan Intent | Medical
+Loan Amount | 25700
+Loan Interest Rate | 23%
+Loan-to-Income Ratio (LTI) | 10%
+Payment Default on File | No
+Credit History Length | 35
+Loan Approval Status | Approved
+Maximum Loan Amount | ?
+Credit Application Acceptance | 0
+
+==================================================
+

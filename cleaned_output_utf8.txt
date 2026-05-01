@@ -1,0 +1,366 @@
+﻿
+================================================================================
+================================================================================
+id                           int64
+age                        float64
+income                       int64
+home_ownership                 str
+emplyment_length             int64
+loan_intent                    str
+loan_amount                  int64
+loan_interest_rate         float64
+loan_income_ratio          float64
+payment_default_on_file        str
+credit_history_length        int64
+loan_approval_status         int64
+max_allowed_loan             int64
+dtype: object
+                 id           age  ...  loan_approval_status  max_allowed_loan
+count  58645.000000  58639.000000  ...          58645.000000      5.864500e+04
+mean   29322.000000     27.550913  ...              0.142382      6.975472e+04
+std    16929.497605      6.033217  ...              0.349445      6.175091e+04
+min        0.000000     20.000000  ...              0.000000     -2.426900e+06
+25%    14661.000000     23.000000  ...              0.000000      3.800300e+04
+50%    29322.000000     26.000000  ...              0.000000      6.239200e+04
+75%    43983.000000     30.000000  ...              0.000000      9.271600e+04
+max    58644.000000    123.000000  ...              1.000000      2.638778e+06
+
+[8 rows x 10 columns]
+id                          0
+age                         6
+income                      0
+home_ownership              0
+emplyment_length            0
+loan_intent                 0
+loan_amount                 0
+loan_interest_rate         11
+loan_income_ratio           0
+payment_default_on_file     5
+credit_history_length       0
+loan_approval_status        0
+max_allowed_loan            0
+dtype: int64
+loan_approval_status:
+loan_approval_status
+0    50295
+1     8350
+Name: count, dtype: int64
+
+Approval rate: 14.24%
+
+Target distribution plot saved as 'target_distributions.png'
+
+================================================================================
+================================================================================
+Dropped 'id' column (not a predictive feature)
+Before: 22 total missing values
+  Filled 'age' missing values with median: 26.00
+  Filled 'loan_interest_rate' missing values with median: 10.75
+  Filled 'payment_default_on_file' missing values with mode: N
+After: 0 total missing values
+Negative interest rates found: 1
+  -> Replaced with median of valid values: 10.75
+Extreme age values (>100): 1
+  -> Capped at 100
+Extreme employment length (>50): 3
+  -> Capped at 50
+
+Cleaned data shape: (58645, 12)
+Cleaned describe:
+                age        income  ...  loan_approval_status  max_allowed_loan
+count  58645.000000  5.864500e+04  ...          58645.000000      5.864500e+04
+mean      27.550362  6.404617e+04  ...              0.142382      6.975472e+04
+std        6.027468  3.793111e+04  ...              0.349445      6.175091e+04
+min       20.000000  4.200000e+03  ...              0.000000     -2.426900e+06
+25%       23.000000  4.200000e+04  ...              0.000000      3.800300e+04
+50%       26.000000  5.800000e+04  ...              0.000000      6.239200e+04
+75%       30.000000  7.560000e+04  ...              0.000000      9.271600e+04
+max      100.000000  1.900000e+06  ...              1.000000      2.638778e+06
+
+[8 rows x 9 columns]
+Encoded 'payment_default_on_file': Y->1, N->0
+One-hot encoded 'home_ownership' and 'loan_intent'
+Final columns (18): ['age', 'income', 'emplyment_length', 'loan_amount', 'loan_interest_rate', 'loan_income_ratio', 'payment_default_on_file', 'credit_history_length', 'loan_approval_status', 'max_allowed_loan', 'home_ownership_OTHER', 'home_ownership_OWN', 'home_ownership_RENT', 'loan_intent_EDUCATION', 'loan_intent_HOMEIMPROVEMENT', 'loan_intent_MEDICAL', 'loan_intent_PERSONAL', 'loan_intent_VENTURE']
+
+================================================================================
+================================================================================
+Feature set shape: (58645, 16)
+Feature names: ['age', 'income', 'emplyment_length', 'loan_amount', 'loan_interest_rate', 'loan_income_ratio', 'payment_default_on_file', 'credit_history_length', 'home_ownership_OTHER', 'home_ownership_OWN', 'home_ownership_RENT', 'loan_intent_EDUCATION', 'loan_intent_HOMEIMPROVEMENT', 'loan_intent_MEDICAL', 'loan_intent_PERSONAL', 'loan_intent_VENTURE']
+Target distribution:
+loan_approval_status
+0    50295
+1     8350
+Name: count, dtype: int64
+
+Train: (46916, 16), Test: (11729, 16)
+Train target ratio: {0: 0.8576178702361668, 1: 0.14238212976383324}
+Test target ratio:  {0: 0.8576178702361668, 1: 0.14238212976383324}
+Feature scaling applied (classification).
+
+==================================================
+  Logistic Regression
+==================================================
+Accuracy:  0.8957
+Precision: 0.7297
+Recall:    0.4251
+F1-Score:  0.5373
+ROC AUC:   0.8883
+
+Confusion Matrix:
+[[9796  263]
+ [ 960  710]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Rejected (0)       0.91      0.97      0.94     10059
+Approved (1)       0.73      0.43      0.54      1670
+
+    accuracy                           0.90     11729
+   macro avg       0.82      0.70      0.74     11729
+weighted avg       0.88      0.90      0.88     11729
+
+Logistic Regression trained.
+
+==================================================
+  Naive Bayes
+==================================================
+Accuracy:  0.8286
+Precision: 0.4396
+Recall:    0.7407
+F1-Score:  0.5517
+ROC AUC:   0.8714
+
+Confusion Matrix:
+[[8482 1577]
+ [ 433 1237]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Rejected (0)       0.95      0.84      0.89     10059
+Approved (1)       0.44      0.74      0.55      1670
+
+    accuracy                           0.83     11729
+   macro avg       0.70      0.79      0.72     11729
+weighted avg       0.88      0.83      0.85     11729
+
+Naive Bayes trained.
+
+==================================================
+  KNN (default k=5)
+==================================================
+Accuracy:  0.9179
+Precision: 0.8071
+Recall:    0.5563
+F1-Score:  0.6586
+ROC AUC:   0.8661
+
+Confusion Matrix:
+[[9837  222]
+ [ 741  929]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Rejected (0)       0.93      0.98      0.95     10059
+Approved (1)       0.81      0.56      0.66      1670
+
+    accuracy                           0.92     11729
+   macro avg       0.87      0.77      0.81     11729
+weighted avg       0.91      0.92      0.91     11729
+
+KNN trained.
+
+Base model evaluation plots saved as 'base_models_evaluation.png'
+
+================================================================================
+================================================================================
+Best LR params: {'C': 100, 'solver': 'liblinear'}
+Best LR CV recall: 0.4259
+Best NB params: {'var_smoothing': 1e-11}
+Best NB CV recall: 0.7497
+Best KNN params: {'n_neighbors': 1, 'weights': 'uniform'}
+Best KNN CV recall: 0.5757
+
+==================================================
+  Optimal LR
+==================================================
+Accuracy:  0.8956
+Precision: 0.7290
+Recall:    0.4251
+F1-Score:  0.5371
+ROC AUC:   0.8883
+
+Confusion Matrix:
+[[9795  264]
+ [ 960  710]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Rejected (0)       0.91      0.97      0.94     10059
+Approved (1)       0.73      0.43      0.54      1670
+
+    accuracy                           0.90     11729
+   macro avg       0.82      0.70      0.74     11729
+weighted avg       0.88      0.90      0.88     11729
+
+
+==================================================
+  Optimal NB
+==================================================
+Accuracy:  0.8286
+Precision: 0.4396
+Recall:    0.7407
+F1-Score:  0.5517
+ROC AUC:   0.8714
+
+Confusion Matrix:
+[[8482 1577]
+ [ 433 1237]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Rejected (0)       0.95      0.84      0.89     10059
+Approved (1)       0.44      0.74      0.55      1670
+
+    accuracy                           0.83     11729
+   macro avg       0.70      0.79      0.72     11729
+weighted avg       0.88      0.83      0.85     11729
+
+
+==================================================
+  Optimal KNN
+==================================================
+Accuracy:  0.8882
+Precision: 0.6120
+Recall:    0.5874
+F1-Score:  0.5995
+ROC AUC:   0.7628
+
+Confusion Matrix:
+[[9437  622]
+ [ 689  981]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Rejected (0)       0.93      0.94      0.94     10059
+Approved (1)       0.61      0.59      0.60      1670
+
+    accuracy                           0.89     11729
+   macro avg       0.77      0.76      0.77     11729
+weighted avg       0.89      0.89      0.89     11729
+
+
+Tuning comparison plots saved as 'tuning_comparison.png'
+              Model  Accuracy  Precision   Recall  F1-Score  ROC AUC
+Logistic Regression  0.895729   0.729702 0.425150  0.537268 0.888260
+        Naive Bayes  0.828630   0.439588 0.740719  0.551740 0.871399
+  KNN (default k=5)  0.917896   0.807124 0.556287  0.658632 0.866100
+         Optimal LR  0.895643   0.728953 0.425150  0.537065 0.888317
+         Optimal NB  0.828630   0.439588 0.740719  0.551740 0.871399
+        Optimal KNN  0.888226   0.611978 0.587425  0.599450 0.762795
+
+Best model (by Recall): Naive Bayes with Recall=0.7407
+
+================================================================================
+================================================================================
+Ensemble (LR + KNN with soft voting) trained.
+
+==================================================
+  Ensemble (LR+KNN)
+==================================================
+Accuracy:  0.8882
+Precision: 0.6120
+Recall:    0.5874
+F1-Score:  0.5995
+ROC AUC:   0.8974
+
+Confusion Matrix:
+[[9437  622]
+ [ 689  981]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Rejected (0)       0.93      0.94      0.94     10059
+Approved (1)       0.61      0.59      0.60      1670
+
+    accuracy                           0.89     11729
+   macro avg       0.77      0.76      0.77     11729
+weighted avg       0.89      0.89      0.89     11729
+
+            Model  Accuracy  Precision   Recall  F1-Score  ROC AUC
+       Optimal LR  0.895643   0.728953 0.425150  0.537065 0.888317
+      Optimal KNN  0.888226   0.611978 0.587425  0.599450 0.762795
+Ensemble (LR+KNN)  0.888226   0.611978 0.587425  0.599450 0.897422
+Ensemble evaluation plots saved.
+
+================================================================================
+================================================================================
+Regression dataset: 50295 rows
+Regression feature set shape: (50295, 16)
+Regression feature names: ['age', 'income', 'emplyment_length', 'loan_amount', 'loan_interest_rate', 'loan_income_ratio', 'payment_default_on_file', 'credit_history_length', 'home_ownership_OTHER', 'home_ownership_OWN', 'home_ownership_RENT', 'loan_intent_EDUCATION', 'loan_intent_HOMEIMPROVEMENT', 'loan_intent_MEDICAL', 'loan_intent_PERSONAL', 'loan_intent_VENTURE']
+
+Target (max_allowed_loan) stats:
+count    5.029500e+04
+mean     8.133543e+04
+std      5.919723e+04
+min     -2.426900e+06
+25%      4.909150e+04
+50%      6.942700e+04
+75%      9.898900e+04
+max      2.638778e+06
+Name: max_allowed_loan, dtype: float64
+
+Regression Train: (40236, 16), Test: (10059, 16)
+Feature scaling applied (regression).
+DT-1 trained. Tree depth: 26, Leaves: 23026
+MAE:  1220.42
+MSE:  60445343.87
+R▓:   0.9797
+DT-2 trained. Tree depth: 4, Leaves: 16
+MAE:  11935.26
+MSE:  404642149.18
+R▓:   0.8639
+                 Model          MAE          MSE       R▓
+       DT-1 (Unpruned)  1220.416642 6.044534e+07 0.979673
+DT-2 (Pruned, depth=4) 11935.257767 4.046421e+08 0.863921
+
+DT-1 visualization saved as 'dt1_visualization.png'
+DT-2 visualization saved as 'dt2_visualization.png'
+
+================================================================================
+================================================================================
+Client 60256 raw features:
+ age  income  emplyment_length  loan_amount  loan_interest_rate  loan_income_ratio  payment_default_on_file  credit_history_length  home_ownership_OTHER  home_ownership_OWN  home_ownership_RENT  loan_intent_EDUCATION  loan_intent_HOMEIMPROVEMENT  loan_intent_MEDICAL  loan_intent_PERSONAL  loan_intent_VENTURE
+56.0   57000                15        25700                23.0                0.1                        0                     35                     0                   0                    1                      0                            0                    1                     0                    0
+DT-1 (Unpruned) predicted max loan amount: ú87,430.00
+DT-2 (Pruned)   predicted max loan amount: ú92,537.37
+
+Selected Model: DT-2 (Pruned, max_depth=4)
+Predicted Maximum Loan Amount for Client 60256: ú92,537.37
+  Node 0: income = -0.2437 <= 0.5092
+  Node 1: income = -0.2437 > -0.2685
+  Node 9: age = 4.7406 > 0.1540
+  Node 13: income = -0.2437 <= 0.0880
+  Node 14: LEAF -> Predicted value: ú92,537.37
+
+================================================================================
+================================================================================
+            Model  Accuracy  Precision   Recall  F1-Score  ROC AUC
+       Optimal LR  0.895643   0.728953 0.425150  0.537065 0.888317
+       Optimal NB  0.828630   0.439588 0.740719  0.551740 0.871399
+      Optimal KNN  0.888226   0.611978 0.587425  0.599450 0.762795
+Ensemble (LR+KNN)  0.888226   0.611978 0.587425  0.599450 0.897422
+                 Model          MAE          MSE       R▓
+       DT-1 (Unpruned)  1220.416642 6.044534e+07 0.979673
+DT-2 (Pruned, depth=4) 11935.257767 4.046421e+08 0.863921
+
+[OK] All tasks completed successfully!
+[OK] Plots saved: target_distributions.png, base_models_evaluation.png,
+     tuning_comparison.png, ensemble_evaluation.png, ensemble_roc_curves.png,
+     dt1_visualization.png, dt2_visualization.png
